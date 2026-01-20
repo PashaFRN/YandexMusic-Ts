@@ -1,0 +1,49 @@
+.playerState{
+    display: flex;
+    background-color: hsl(0, 60%, 20%);
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 8px;
+    height: 78px;
+}
+
+.image{
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.controls{
+    display: flex;
+
+}
+
+.additional-controls{
+    display: flex;
+
+}
+
+.track-info{
+    display: flex;
+
+}
+
+.track-details{
+    color: white;
+}
+
+.image-container{
+    display: flex;
+    margin-right: 7px;
+    margin-left: 7px;
+    align-items: center;
+}
+
+.track-name{
+    margin-bottom: 0px
+}
+
+.artist-name{
+    margin-top: 3px;
+}

@@ -1,0 +1,232 @@
+* {
+  box-sizing: border-box;
+  font-family: 'YS Text', 'Arial', sans-serif;
+}
+
+body {
+  background: #121212;
+  color: white;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.navBar {
+  display: flex;
+  height: 100vh;
+  position: relative;
+  padding: 12px;
+}
+
+/* Боковая панель */
+.navBarAside {
+  width: 240px;
+  background: linear-gradient(180deg, #111111 0%, #121212 100%);
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Логотип и кнопка */
+.navBarAside > div:first-child {
+  margin-bottom: 32px;
+}
+
+.navBarAside a img {
+  width: 130px;
+  height: 34px;
+  margin-bottom: 20px;
+  background: white;
+  border-radius: 4px;
+  content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 32'%3E%3Ctext x='10' y='22' font-family='Arial' font-weight='bold' font-size='20' fill='white'%3EЯндекс Музыка%3C/text%3E%3C/svg%3E");
+}
+
+.navButtonActive {
+  width: 100%;
+  background: linear-gradient(135deg, #FF2D55 0%, #FF375F 100%);
+  border: none;
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.navButtonActive:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(255, 55, 95, 0.3);
+}
+
+/* Навигационное меню */
+.navBarAside > div:nth-child(2) {
+  flex: 1;
+}
+
+.navBarAside ul {
+  list-style: none;
+}
+
+.navBarAside ul li {
+  margin-bottom: 4px;
+}
+
+.navBarAside ul li a {
+  display: block;
+  padding: 12px;
+  color: #B3B3B3;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: all 0.2s ease;
+}
+
+.navBarAside ul li a:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: white;
+}
+
+.navBarAside ul li:nth-child(2) a {
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+  font-weight: 500;
+}
+
+/* Профиль пользователя */
+.navBarAside > div:nth-child(3) {
+  margin-top: auto;
+  margin-bottom: 12px;
+}
+
+.accountButton {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
+  border: none;
+  cursor: pointer;
+  position: relative;
+}
+
+.accountButton::after {
+  content: 'П';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.navBarAside > div:last-child {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.accountName {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.navBarAside > div:last-child a {
+  font-size: 12px;
+  color: #FF2D55;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.navBarAside > div:last-child a:hover {
+  text-decoration: underline;
+}
+
+/* Основная страница */
+.mainPage {
+  flex: 1;
+  background: linear-gradient(180deg, #1F1F1F 0%, #121212 100%);
+  position: relative;
+  overflow-y: auto; /* Добавьте скролл здесь */
+  overflow-x: hidden;
+  
+  
+  /* Стилизация скроллбара */
+  scrollbar-width: thin;
+  scrollbar-color: #555 #222;
+  
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  &::-webkit-scrollbar-track {
+    background: #222;
+    border-radius: 4px;
+  }
+  
+  &::-webkit-scrollbar-thumb {
+    background: #555;
+    border-radius: 4px;
+    
+    &:hover {
+      background: #666;
+    }
+  }
+}
+
+.mainPage h1 {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 32px;
+}
+
+/* Создаем контент через псевдоэлементы */
+.mainPage::before {
+  position: absolute;
+  top: 32px;
+  right: 32px;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.mainPage::after {
+  position: absolute;
+  top: 32px;
+  right: 140px;
+  font-size: 14px;
+  color: #FF2D55;
+  background: rgba(255, 45, 85, 0.1);
+  padding: 6px 12px;
+  border-radius: 16px;
+  cursor: pointer;
+}
+
+/* Сетка контента */
+.mainPage {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(3, auto) 1fr;
+  gap: 20px;
+  padding-top: 10px;
+  align-items: start;
+  border-radius: 12px;
+}
+
+/* Карточки контента через псевдоэлементы */
+.mainPage::after {
+  content: '';
+  display: none;
+}
+
+.playerContainer {
+  position: fixed;
+  bottom: 10px;
+  left: 259px;
+  right: 14px;
+  background: #181818;
+  z-index: 1000;
+  height: 78px;
+  border-radius: 12px 0 0 0;
+}
